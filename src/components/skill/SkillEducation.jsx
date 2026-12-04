@@ -6,22 +6,21 @@ export default function SkillEducation() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="skill-education" className="pt-16 pb-16">
-      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+    <section id="skill-education" aria-label="Skill and Education" className="py-10 sm:py-12 lg:py-16">
+      <div className="mx-auto max-w-[760px] px-[18px] sm:px-6 lg:max-w-6xl lg:px-10">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: "easeOut" }}
+          className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
         >
-          <aside className="lg:col-span-4">
-            <SkillLeft />
-          </aside>
-
-          <main className="lg:col-span-8">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
             <SkillRight />
-          </main>
+          </div>
+          <div className="min-w-0 border-t border-slate-200 pt-7 lg:col-start-1 lg:row-start-1 lg:border-0 lg:pt-0">
+            <SkillLeft />
+          </div>
         </motion.div>
       </div>
     </section>

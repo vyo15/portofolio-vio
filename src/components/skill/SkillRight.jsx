@@ -1,124 +1,66 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { FiMonitor, FiShare2, FiShield, FiCode, FiGrid, FiClipboard } from "react-icons/fi";
+import { competencies, additionalSkills, strengths } from "../../data/competencies";
+
+const icons = { support: FiMonitor, network: FiShare2, security: FiShield, development: FiCode, office: FiGrid, asset: FiClipboard };
+
+function Heading({ children, id }) {
+  return (
+    <h2 id={id} className="mb-[18px] text-[22px] font-bold leading-tight tracking-tight text-slate-900 lg:text-2xl">
+      {children}
+      <span aria-hidden="true" className="mt-2 block h-[3px] w-[38px] rounded-full bg-sky-600" />
+    </h2>
+  );
+}
+
+function IconTile({ icon }) {
+  const Icon = icon;
+  return <span aria-hidden="true" className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-700 sm:h-[38px] sm:w-[38px]"><Icon size={20} /></span>;
+}
 
 export default function SkillRight() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="w-full"
-    >
-      <h2 className="pb-4 italic leading-relaxed">
-        Informatics Engineering | Web Development | IT Helpdesk Technician
-        Specialist | IT Network Engineer | System Administrator | Data Analyst |
-        Freelance
-      </h2>
-
-      <p className="text-sm leading-relaxed text-justify">
-        Halo, Saya adalah lulusan S1 Teknik Informatika yang memiliki pengalaman
-        sebagai IT Support di instansi pemerintah dan perusahaan swasta. Saat
-        ini saya bekerja di PT. Cipta Srigati Lestari sebagai IT Support Officer
-        dengan tanggung jawab menangani instalasi jaringan, perawatan perangkat
-        IT, troubleshooting sistem, serta dukungan teknis kepada pengguna. Saya
-        menguasai pengelolaan perangkat keras dan lunak, instalasi CCTV,
-        konfigurasi server, serta dokumentasi dan keamanan sistem. Di luar
-        pekerjaan, saya aktif mengembangkan proyek berbasis web menggunakan
-        React JS, Firebase, dan Electron, termasuk aplikasi Inventory Management
-        System (IMS) dan website e-commerce. Saya terbiasa bekerja secara
-        mandiri maupun dalam tim, cepat belajar, dan memiliki komitmen untuk
-        terus berkembang di bidang teknologi informasi.
-      </p>
-
-      <h2 className="text-lg font-bold uppercase mt-10 mb-4">
-        User Experience
-      </h2>
-
-      <ul className="list-disc pl-5 space-y-1 text-sm leading-relaxed">
-        <li>
-          Memberikan dukungan teknis IT Support & Helpdesk untuk hardware,
-          software, jaringan, dan aplikasi internal perusahaan
-        </li>
-
-        <li>
-          Troubleshooting sistem operasi Windows & Linux (basic), termasuk error
-          software, driver, dan user issue
-        </li>
-
-        <li>
-          Instalasi, konfigurasi, dan pemeliharaan PC, laptop, printer, scanner,
-          dan peripheral IT lainnya
-        </li>
-
-        <li>
-          Instalasi dan manajemen software, update patch sistem, antivirus, dan
-          license management
-        </li>
-
-        <li>
-          Manajemen jaringan komputer (LAN/WAN), IP addressing, subnetting, dan
-          troubleshooting koneksi jaringan
-        </li>
-
-        <li>
-          Instalasi, konfigurasi, monitoring, dan pemeliharaan server (basic),
-          termasuk file sharing dan user access
-        </li>
-
-        <li>
-          Manajemen user account (email, aplikasi internal, permission, reset
-          password)
-        </li>
-
-        <li>
-          Instalasi, konfigurasi, dan pemeliharaan CCTV analog & digital,
-          termasuk backup rutin data rekaman melalui NAS
-        </li>
-
-        <li>Instalasi dan konfigurasi sistem PABX analog & digital</li>
-
-        <li>
-          Monitoring infrastruktur IT, jaringan, dan sistem untuk memastikan
-          stabilitas dan keamanan operasional
-        </li>
-
-        <li>
-          Penerapan dasar IT Security: update security patch, antivirus
-          management, dan kontrol akses pengguna
-        </li>
-
-        <li>
-          Pengelolaan data administrasi IT, dokumentasi teknis, laporan
-          penggunaan, dan inventory perangkat IT
-        </li>
-
-        <li>
-          Microsoft Office terutama Microsoft Excel (Pivot Table, VLOOKUP,
-          HLOOKUP, IF, SUMIF, COUNT, data reporting)
-        </li>
-
-        <li>
-          Pemrograman dan scripting: HTML, CSS, JavaScript, Python (basic
-          automation), Arduino Uno, Visual Basic (basic)
-        </li>
-
-        <li>
-          Mahir dalam pengolahan data, fast input data, dan administrasi
-          berbasis sistem
-        </li>
-
-        <li>
-          Membuat dokumentasi teknis, serta memberikan pelatihan dasar
-          penggunaan aplikasi dan perangkat IT kepada user
-        </li>
-
-        <li>
-          Terbiasa bekerja secara mandiri maupun dalam tim, cepat belajar,
-          adaptif, dan berorientasi pada solusi
-        </li>
-      </ul>
-    </motion.div>
+    <div className="w-full min-w-0">
+      <section aria-labelledby="about-heading">
+        <Heading id="about-heading">About Me</Heading>
+        <div className="space-y-3 text-[15px] leading-[1.7] text-slate-600 sm:text-base">
+          <p>Saya merupakan lulusan S1 Teknik Informatika dengan pengalaman di bidang IT Support dan Infrastructure, khususnya dalam troubleshooting, pengelolaan jaringan, administrasi sistem, serta pemeliharaan perangkat IT.</p>
+          <p>Di luar pekerjaan, saya aktif mengembangkan aplikasi berbasis web dan desktop menggunakan React, Firebase, dan Electron. Saya senang mempelajari teknologi baru, menyelesaikan permasalahan teknis, dan mengembangkan solusi untuk kebutuhan sehari-hari maupun operasional bisnis.</p>
+        </div>
+      </section>
+      <section aria-labelledby="technical-heading" className="mt-7 border-t border-slate-200 pt-6 sm:mt-[30px] sm:pt-[26px]">
+        <Heading id="technical-heading">Technical Skills &amp; Experience</Heading>
+        <div className="border-t border-slate-200">
+          {competencies.map((group) => (
+            <article key={group.id} className="grid min-w-0 grid-cols-[34px_minmax(0,1fr)] items-start gap-x-3 gap-y-2 border-b border-slate-200 py-4 sm:grid-cols-[38px_minmax(0,1fr)] sm:gap-x-[14px]">
+              <div className="row-span-2"><IconTile icon={icons[group.id]} /></div>
+              <h3 className="pt-1 text-[15px] font-bold leading-snug text-slate-900 sm:text-base">{group.title}</h3>
+              <ul className="grid min-w-0 list-disc grid-cols-1 gap-x-6 gap-y-2 pl-4 text-sm leading-relaxed text-slate-600 marker:text-sky-600 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))]">
+                {group.items.map((item) => <li key={item} className="min-w-0 break-words">{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="additional-heading" className="mt-7">
+        <Heading id="additional-heading">Additional Skills</Heading>
+        <div className="divide-y divide-slate-200">
+          {additionalSkills.map((skill) => (
+            <article key={skill.id} className="flex min-w-0 items-start gap-3 py-3 first:pt-0 last:pb-0 sm:gap-[14px]">
+              <IconTile icon={icons[skill.id]} />
+              <div className="min-w-0 flex-1">
+                <h3 className="mb-1 text-[15px] font-bold text-slate-700">{skill.title}</h3>
+                <p className="break-words text-sm leading-relaxed text-slate-600">{skill.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="strengths-heading" className="mt-7 border-t border-slate-200 pt-6 sm:mt-[30px] sm:pt-[26px]">
+        <Heading id="strengths-heading">Professional Strengths</Heading>
+        <ul className="flex flex-wrap gap-2">
+          {strengths.map((strength) => <li key={strength} className="rounded-full border border-slate-200 px-3 py-1.5 text-xs leading-relaxed text-slate-600">{strength}</li>)}
+        </ul>
+      </section>
+    </div>
   );
 }

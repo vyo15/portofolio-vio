@@ -110,7 +110,7 @@ export default function Hero() {
               </p>
 
               {/* Nama Typing: satu blok dengan ukuran nama lengkap */}
-              <h2
+              <h1
                 aria-label={fullName}
                 className="relative mt-1.5 font-bold text-3xl sm:text-4xl lg:text-6xl leading-tight"
               >
@@ -130,7 +130,7 @@ export default function Hero() {
                     />
                   )}
                 </span>
-              </h2>
+              </h1>
 
               <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-semibold text-slate-700">
                 IT Support &amp; Infrastructure

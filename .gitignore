@@ -1,7 +1,24 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment and local configuration
 .env
-kalo lupa cara git push.txt
+.env.*
+!.env.example
+*.local
+.npmrc
+
+# Logs
+*.log
 
 # Local development notes
 /.internal/
+kalo lupa cara git push.txt
+
+# System files
+.DS_Store
+Thumbs.db

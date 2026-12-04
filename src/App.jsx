@@ -10,11 +10,13 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <SkillEducation />
-      <SkillTools />
-      <Portofolio />
-      <Contact />
+      <main>
+        <Hero />
+        <SkillEducation />
+        <SkillTools />
+        <Portofolio />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

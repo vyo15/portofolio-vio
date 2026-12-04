@@ -71,9 +71,9 @@ export default function Contact() {
             className="lg:col-span-8"
           >
             <div className="w-full bg-slate-100 rounded-xl p-6 lg:p-10">
-              <h1 className="font-semibold text-lg text-black uppercase text-center">
+              <h2 className="font-semibold text-lg text-black uppercase text-center">
                 Contact Me
-              </h1>
+              </h2>
               <p className="font-medium text-md text-gray-600 mt-2 mb-10 text-center">
                 Kirim pesan via E-mail
               </p>

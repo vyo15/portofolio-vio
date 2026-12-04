@@ -108,7 +108,7 @@ export default function Footer() {
 
         {/* COPYRIGHT */}
         <div className="mt-8 text-center text-white/90">
-          <h2 className="font-semibold">© 2024 — Vio Yusup Iskandar</h2>
+          <p className="font-semibold">© 2024 — Vio Yusup Iskandar</p>
           <p className="text-sm opacity-80">Dibuat dengan ❤</p>
         </div>
       </div>

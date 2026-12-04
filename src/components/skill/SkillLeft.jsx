@@ -1,162 +1,108 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { FiAward, FiBookOpen, FiMonitor, FiShare2, FiShield, FiCode, FiExternalLink, FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { FaGraduationCap } from "react-icons/fa";
+import { formalEducation, informalEducation } from "../../data/education";
+import { certificates, credlyProfile } from "../../data/certificates";
 
-export default function SkillLeft() {
-  const shouldReduceMotion = useReducedMotion();
+const categories = ["All", "IT Support", "Networking", "Security", "Development", "Other"];
+const categoryIcons = { "IT Support": FiMonitor, Networking: FiShare2, Security: FiShield, Development: FiCode, Other: FiAward };
+const initialCount = 3;
+const focusClass = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700";
+
+function Heading({ children, id }) {
+  return (
+    <h2 id={id} className="mb-5 text-[22px] font-bold leading-tight tracking-tight text-slate-900 lg:text-2xl">
+      {children}
+      <span aria-hidden="true" className="mt-2 block h-[3px] w-[38px] rounded-full bg-sky-600" />
+    </h2>
+  );
+}
+
+function EducationTimeline({ title, entries, icon, id }) {
+  const Icon = icon;
+  return (
+    <section aria-labelledby={id}>
+      <Heading id={id}>{title}</Heading>
+      <ol className="ml-[15px] border-l-2 border-slate-300 pl-6">
+        {entries.map((entry) => (
+          <li key={entry.title} className="relative pb-6 last:pb-0">
+            <span aria-hidden="true" className="absolute -left-10 top-0 grid h-[30px] w-[30px] place-items-center rounded-full bg-sky-100 text-sky-700 ring-4 ring-white">
+              <Icon size={16} />
+            </span>
+            <p className="mb-1 text-[13px] font-bold text-sky-700">{entry.year}</p>
+            <h3 className="break-words text-base font-bold leading-snug text-slate-900">{entry.title}</h3>
+            {entry.details.map((detail) => (
+              <p key={detail} className="mt-1 break-words text-[13px] leading-relaxed text-slate-600">{detail}</p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function CertificateList() {
+  const [category, setCategory] = useState("All");
+  const [expanded, setExpanded] = useState(false);
+  const matching = certificates.filter((certificate) => category === "All" || certificate.category === category);
+  const visible = expanded ? matching : matching.slice(0, initialCount);
 
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="w-full"
-    >
-      {/* Title */}
-      <h1 className="font-semibold uppercase text-2xl lg:pt-10 pb-6">
-        Formal Education
-      </h1>
-
-      {/* EDUCATION TIMELINE */}
-      <div className="pl-6 border-l-4 border-gray-900">
-        <div className="relative pb-10">
-          <span className="absolute left-0 top-0 -translate-x-1/2 -ml-[26px] w-4 h-4 rounded-full bg-gray-900" />
-          <h2 className="font-semibold leading-snug">
-            Universitas Buana Perjuangan Karawang
-          </h2>
-          <p className="text-sm mt-2">S1 Teknik Informatika - 2022</p>
-        </div>
-
-        <div className="relative pb-2">
-          <span className="absolute left-0 top-0 -translate-x-1/2 -ml-[26px] w-4 h-4 rounded-full bg-gray-900" />
-          <h2 className="font-semibold leading-snug">
-            SMK Texar Klari Karawang
-          </h2>
-          <p className="text-sm mt-2">Rekayasa Perangkat Lunak - 2016</p>
-        </div>
+    <section aria-labelledby="certifications-heading">
+      <Heading id="certifications-heading">Licenses &amp; Certifications</Heading>
+      <div role="group" aria-label="Kategori sertifikat" className="mb-3 flex flex-wrap gap-1.5">
+        {categories.map((item) => (
+          <button key={item} type="button" aria-pressed={category === item} aria-controls="certificate-list" onClick={() => { setCategory(item); setExpanded(false); }}
+            className={`min-h-[34px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${focusClass} ${category === item ? "border-sky-800 bg-sky-800 text-white" : "border-slate-300 bg-white text-slate-600 hover:bg-sky-50"}`}>
+            {item}
+          </button>
+        ))}
       </div>
-
-      {/* INFORMAL */}
-      <h1 className="font-semibold uppercase text-2xl pt-14 pb-6">
-        Informal Education
-      </h1>
-
-      <div className="pl-6 border-l-4 border-gray-900">
-        <div className="relative pb-2">
-          <span className="absolute left-0 top-0 -translate-x-1/2 -ml-[26px] w-4 h-4 rounded-full bg-gray-900" />
-
-          <a
-            href="https://www.credly.com/badges/f7bf32d1-9699-4d5c-8a31-197a80bf7d09/linked_in_profile"
-            target="_blank"
-            rel="noreferrer"
-            className="block"
-          >
-            <h2 className="font-semibold leading-snug">
-              Google IT Support Professional Certificate
-            </h2>
-            <p className="text-sm mt-2">Coursera, Online - 2024</p>
-          </a>
-        </div>
-      </div>
-
-      {/* CERT */}
-      <h2 className="font-semibold uppercase text-lg pt-14 pb-5">
-        Lisensi dan Sertifikasi
-      </h2>
-
-      <div className="space-y-4 text-sm leading-relaxed">
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/professional-cert/GDD45AUWX8XY"
-        >
-          Training IT Support Google Academy Digital Talent Scholarship,
-          Coursera | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.mindluster.com/student/certificate/18062258671"
-        >
-          JavaScript Form Validation using Objects in JavaScript, MindLuster |
-          2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/verify/HH6HBVLM7DGX"
-        >
-          Keamanan IT: Pertahanan terhadap Kejahatan Digital, Coursera | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/verify/X9AVA9EGE5UT"
-        >
-          Sistem dan Layanan Infrastruktur TI, Coursera | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/verify/UR9WG833X8F8"
-        >
-          Sistem Operasi dan Anda: Menjadi Pengguna yang Berdaya, Coursera |
-          2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/verify/SS9KYB52EQCV"
-        >
-          Seluk Beluk Jaringan Komputer, Coursera | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.coursera.org/account/accomplishments/verify/ZVMP7J3K784V"
-        >
-          Dasar Dasar Dukungan Teknis, Coursera | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://skillshop.credential.net/e96f5161-295d-4746-94b1-9df52f455b7f"
-        >
-          Google Analytics, Google Skillshop | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://www.hackerrank.com/certificates/8f7fe89817f3"
-        >
-          Python Basic, HackerRank | 2024
-        </a>
-
-        <a
-          className="block hover:underline"
-          target="_blank"
-          rel="noreferrer"
-          href="https://account.gcfglobal.org/verify/Hv5Cg4bZh35lt2eO"
-        >
-          Excel Basic, GCFGlobal | 2024
+      <p aria-live="polite" className="text-xs leading-relaxed text-slate-600">Menampilkan {visible.length} dari {matching.length} sertifikat dan pelatihan</p>
+      <ul id="certificate-list">
+        {visible.map((certificate) => {
+          const Icon = categoryIcons[certificate.category] || FiAward;
+          return (
+            <li key={certificate.title} className="flex min-w-0 items-start gap-3 border-b border-slate-200 py-[15px]">
+              <span aria-hidden="true" className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-700"><Icon size={20} /></span>
+              <div className="min-w-0 flex-1 break-words">
+                <h3 className="mb-1 text-sm font-bold leading-snug text-slate-900">{certificate.title}</h3>
+                <p className="text-[13px] leading-relaxed text-slate-600">{certificate.issuer} · {certificate.date}</p>
+                {certificate.links.length > 0 && (
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                    {certificate.links.map((link) => (
+                      <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} — ${certificate.title}`} className={`inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:underline ${focusClass}`}>
+                        {link.label}<FiExternalLink aria-hidden="true" size={12} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {matching.length > initialCount && (
+        <button type="button" aria-controls="certificate-list" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className={`mt-4 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold text-sky-700 hover:bg-sky-50 ${focusClass}`}>
+          {expanded ? "Show Less" : `View All (${matching.length})`}
+          {expanded ? <FiChevronUp aria-hidden="true" /> : <FiChevronDown aria-hidden="true" />}
+        </button>
+      )}
+      <div className="mt-4 border-t border-slate-200 pt-3 text-center">
+        <a href={credlyProfile} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 text-[13px] font-bold text-sky-700 hover:underline ${focusClass}`}>
+          <FiAward aria-hidden="true" size={18} /><span>View My Credly Profile</span><FiExternalLink aria-hidden="true" size={12} />
         </a>
       </div>
-    </motion.div>
+    </section>
+  );
+}
+
+export default function SkillLeft() {
+  return (
+    <div className="w-full divide-y divide-slate-200 [&>section+section]:mt-8 [&>section+section]:pt-7">
+      <EducationTimeline id="formal-education-heading" title="Formal Education" entries={formalEducation} icon={FaGraduationCap} />
+      <EducationTimeline id="informal-education-heading" title="Informal Education" entries={informalEducation} icon={FiBookOpen} />
+      <CertificateList />
+    </div>
   );
 }

@@ -18,7 +18,7 @@ React, Vite, Tailwind CSS, Framer Motion, React Icons, dan Swiper. Website dihos
 
 ## Menjalankan project
 
-Gunakan Node.js yang kompatibel dengan Vite (20.19+ pada seri 20, atau 22.12+), serta npm.
+Gunakan Node.js LTS yang masih didukung dan memenuhi persyaratan `engines` di `package.json` (seri 20 mulai 20.19, atau 22.12 ke atas), serta npm.
 
 ```bash
 npm ci
@@ -30,16 +30,19 @@ Buka alamat lokal yang ditampilkan di terminal.
 ## Build dan deployment
 
 ```bash
+npm audit
 npm run lint
 npm run build
 npm run preview
 ```
 
-Untuk mempublikasikan hasil build terbaru ke GitHub Pages, jalankan perintah berikut setelah build berhasil dan preview diperiksa:
+Setelah hasil preview diperiksa, jalankan perintah berikut untuk mempublikasikan ke GitHub Pages:
 
 ```bash
 npm run deploy
 ```
+
+Deployment menjalankan lint dan build secara otomatis sebelum mempublikasikan folder `dist/`.
 
 ## Struktur singkat
 
