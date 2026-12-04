@@ -5,6 +5,7 @@ import {
   FiArrowRight,
   FiLinkedin,
   FiGithub,
+  FiInstagram,
   FiMessageCircle,
 } from "react-icons/fi";
 import vioImg from "../assets/vio.png";
@@ -193,6 +194,15 @@ export default function Hero() {
                 >
                   <FiGithub aria-hidden="true" className="shrink-0" />
                   GitHub
+                </a>
+                <a
+                  href="https://www.instagram.com/vio_yusuf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm hover:text-sky-800 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+                >
+                  <FiInstagram aria-hidden="true" className="shrink-0" />
+                  Instagram
                 </a>
                 <a
                   href="https://api.whatsapp.com/send/?phone=%2B6289658830223"
