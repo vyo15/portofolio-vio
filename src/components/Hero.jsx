@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  FiFileText,
+  FiArrowRight,
+  FiLinkedin,
+  FiGithub,
+  FiMessageCircle,
+} from "react-icons/fi";
 import vioImg from "../assets/vio.png";
 
 export default function Hero() {
@@ -98,17 +105,18 @@ export default function Hero() {
               className="max-w-xl"
             >
               <p className="text-sm sm:text-base lg:text-xl font-semibold text-slate-700">
-                Hello 👋 Nama Saya,
+                Hello 👋 Nama Saya
               </p>
 
-              {/* Nama Typing */}
-              <div className="mt-2">
-                {/* ghost text supaya layout stabil */}
-                <h2 className="font-bold text-3xl sm:text-4xl lg:text-6xl leading-tight invisible">
+              {/* Nama Typing: satu blok dengan ukuran nama lengkap */}
+              <h2
+                aria-label={fullName}
+                className="relative mt-1.5 font-bold text-3xl sm:text-4xl lg:text-6xl leading-tight"
+              >
+                <span aria-hidden="true" className="block invisible">
                   {fullName}
-                </h2>
-
-                <h2 className="-mt-[1.2em] font-bold text-3xl sm:text-4xl lg:text-6xl leading-tight">
+                </span>
+                <span aria-hidden="true" className="absolute inset-0">
                   <span className="text-transparent bg-clip-text bg-gradient-to-tl from-sky-400 to-sky-900">
                     {typed}
                   </span>
@@ -120,42 +128,81 @@ export default function Hero() {
                       transition={{ duration: 0.8, repeat: Infinity }}
                     />
                   )}
-                </h2>
-              </div>
+                </span>
+              </h2>
 
-              <p className="mt-3 text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-                Lulusan Teknik Informatika di Universitas Buana Perjuangan
-                Karawang
+              <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-semibold text-slate-700">
+                IT Support &amp; Infrastructure
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <p className="mt-3 text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
+                Profesional IT dengan pengalaman dalam technical support,
+                troubleshooting, pengelolaan jaringan, dan pemeliharaan
+                infrastruktur IT, serta pengembangan aplikasi berbasis web.
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
                 <motion.a
-                  href="https://api.whatsapp.com/send/?phone=%2B6289658830223"
+                  href="https://drive.google.com/file/d/1b_rcc8ZdZMQPK_t4f-E8yA14lKrpOnjp/view?usp=sharing"
                   target="_blank"
                   rel="noreferrer"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center justify-center
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2
                              bg-sky-800 text-white
-                             px-6 py-2 text-sm font-semibold
-                             rounded-full
-                             hover:opacity-90 hover:shadow-lg transition"
+                             px-4 sm:px-6 py-2 text-sm font-semibold
+                             rounded-full whitespace-nowrap
+                             hover:opacity-90 hover:shadow-lg transition
+                             focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
                 >
-                  Hubungi Saya
+                  <FiFileText aria-hidden="true" className="shrink-0" />
+                  Lihat CV
                 </motion.a>
 
                 <motion.a
                   href="#portofolio"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center justify-center
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2
                              border border-slate-300 text-slate-700
-                             px-6 py-2 text-sm font-semibold
-                             rounded-full
-                             hover:bg-slate-50 transition"
+                             px-4 sm:px-6 py-2 text-sm font-semibold
+                             rounded-full whitespace-nowrap
+                             hover:bg-slate-50 transition
+                             focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
                 >
                   Lihat Portofolio
+                  <FiArrowRight aria-hidden="true" className="shrink-0" />
                 </motion.a>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                <a
+                  href="https://www.linkedin.com/in/vio-yusup-iskandar/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm hover:text-sky-800 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+                >
+                  <FiLinkedin aria-hidden="true" className="shrink-0" />
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/vyo15"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm hover:text-sky-800 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+                >
+                  <FiGithub aria-hidden="true" className="shrink-0" />
+                  GitHub
+                </a>
+                <a
+                  href="https://api.whatsapp.com/send/?phone=%2B6289658830223"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm hover:text-sky-800 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+                >
+                  <FiMessageCircle aria-hidden="true" className="shrink-0" />
+                  Kontak
+                </a>
               </div>
             </motion.div>
           </div>
