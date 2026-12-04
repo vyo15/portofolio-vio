@@ -1,8 +1,69 @@
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
+  const submitting = useRef(false);
+  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const isSubmitting = status.type === "loading";
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (submitting.current) return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    for (const field of ["name", "email", "message"]) {
+      const input = form.elements.namedItem(field);
+      const value = String(data.get(field) ?? "").trim();
+      if (!value) {
+        input.setCustomValidity("Kolom ini wajib diisi.");
+        input.reportValidity();
+        return;
+      }
+      data.set(field, value);
+    }
+
+    submitting.current = true;
+    setStatus({ type: "loading", message: "Sedang mengirim pesan..." });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      if (response.ok) {
+        form.reset();
+        setStatus({ type: "success", message: "Pesan berhasil dikirim. Terima kasih telah menghubungi saya." });
+      } else {
+        setStatus({
+          type: "error",
+          message: response.status === 429
+            ? "Terlalu banyak percobaan. Silakan coba kembali beberapa saat lagi."
+            : "Pesan belum berhasil dikirim. Silakan coba kembali.",
+        });
+      }
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: error.name === "AbortError"
+          ? "Waktu pengiriman habis. Status pesan belum terkonfirmasi. Silakan periksa sebelum mengirim ulang."
+          : "Pengiriman belum terkonfirmasi. Periksa koneksi sebelum mencoba kembali.",
+      });
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
+    }
+  }
+
+  function clearValidity(event) {
+    event.currentTarget.setCustomValidity("");
+  }
 
   return (
     <section id="contact" className="pt-20 pb-32">
@@ -12,75 +73,56 @@ export default function Contact() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: "easeOut" }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
         >
           {/* KIRI: Info kontak */}
           <div className="lg:col-span-4">
             <div className="space-y-10 lg:pt-20">
               {/* Email */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="w-full flex flex-col items-center text-center"
-              >
-                <FaEnvelope className="mb-3 text-3xl text-sky-800" />
-                <h2 className="font-semibold mb-1">E-mail</h2>
-                <p className="text-gray-700">vioyusupiskandar@gmail.com</p>
-              </motion.div>
+              <div className="w-full flex flex-col items-center text-center">
+                <FaEnvelope aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
+                <p className="font-semibold mb-1">E-mail</p>
+                <a href="mailto:vioyusupiskandar@gmail.com" className="max-w-full break-all rounded text-gray-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800">
+                  vioyusupiskandar@gmail.com
+                </a>
+              </div>
 
               {/* Address */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, ease: "easeOut", delay: 0.05 }}
-                className="w-full flex flex-col items-center text-center"
-              >
-                <FaMapMarkerAlt className="mb-3 text-3xl text-sky-800" />
-                <h2 className="font-semibold mb-1">Address</h2>
+              <div className="w-full flex flex-col items-center text-center">
+                <FaMapMarkerAlt aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
+                <p className="font-semibold mb-1">Location</p>
                 <p className="text-gray-700 leading-relaxed">
-                  Perum Terangsari Blok F3 No 26 Desa Cibalong Sari Kecamatan
-                  Klari Kabupaten Karawang, 41371
+                  Karawang, Jawa Barat, Indonesia
                 </p>
-              </motion.div>
+              </div>
 
               {/* Phone */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-                className="w-full flex flex-col items-center text-center"
-              >
-                <FaPhoneAlt className="mb-3 text-3xl text-sky-800" />
-                <h2 className="font-semibold mb-1">Phone</h2>
-                <p className="text-gray-700">0896-5883-0223</p>
-              </motion.div>
+              <div className="w-full flex flex-col items-center text-center">
+                <FaPhoneAlt aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
+                <p className="font-semibold mb-1">Phone</p>
+                <a href="tel:+6289658830223" className="rounded text-gray-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800">
+                  0896-5883-0223
+                </a>
+              </div>
             </div>
           </div>
 
           {/* KANAN: Form */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-            className="lg:col-span-8"
-          >
+          <div className="lg:col-span-8">
             <div className="w-full bg-slate-100 rounded-xl p-6 lg:p-10">
               <h2 className="font-semibold text-lg text-black uppercase text-center">
                 Contact Me
               </h2>
-              <p className="font-medium text-md text-gray-600 mt-2 mb-10 text-center">
+              <p className="font-medium text-base text-gray-600 mt-2 mb-10 text-center">
                 Kirim pesan via E-mail
               </p>
 
               <form
                 action="https://formspree.io/f/xwkgjaoz"
                 method="POST"
+                onSubmit={handleSubmit}
+                aria-busy={isSubmitting}
                 className="mx-auto"
               >
                 <div className="w-full mb-6">
@@ -94,8 +136,12 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
+                    maxLength={100}
+                    disabled={isSubmitting}
+                    onInput={clearValidity}
                     className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none focus:ring-1 focus:border"
+                               focus:outline-none focus:ring-2 focus:ring-sky-800 disabled:opacity-70"
                     required
                   />
                 </div>
@@ -111,8 +157,12 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    disabled={isSubmitting}
+                    onInput={clearValidity}
                     className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none focus:ring-1 focus:border"
+                               focus:outline-none focus:ring-2 focus:ring-sky-800 disabled:opacity-70"
                     required
                   />
                 </div>
@@ -127,23 +177,39 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                    maxLength={3000}
+                    disabled={isSubmitting}
+                    onInput={clearValidity}
                     className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none h-32"
+                               focus:outline-none focus:ring-2 focus:ring-sky-800 h-32 disabled:opacity-70"
                     required
                   />
                 </div>
 
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="text-base font-semibold text-white bg-sky-800
                              px-8 rounded-full w-full hover:opacity-80
-                             hover:shadow-lg transition duration-300 h-10"
+                             hover:shadow-lg transition duration-300 min-h-[44px]
+                             focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800
+                             disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
                 >
-                  Kirim
+                  {isSubmitting ? "Mengirim..." : "Kirim"}
                 </button>
               </form>
+              <p
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className={`${status.message ? "mt-4" : ""} text-sm ${
+                  status.type === "success" ? "text-green-800" : status.type === "error" ? "text-red-800" : "text-gray-700"
+                }`}
+              >
+                {status.message}
+              </p>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
