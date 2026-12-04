@@ -14,7 +14,7 @@ Website portofolio pribadi saya untuk memperkenalkan latar belakang pendidikan, 
 
 ## Teknologi
 
-React, Vite, Tailwind CSS, Framer Motion, React Icons, dan Swiper. Website dihosting melalui GitHub Pages.
+React, Vite, Tailwind CSS, Framer Motion, dan React Icons. Website dihosting melalui GitHub Pages.
 
 ## Menjalankan project
 

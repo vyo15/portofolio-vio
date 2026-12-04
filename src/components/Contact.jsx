@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane } from "react-icons/fa";
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
@@ -66,122 +66,124 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="pt-20 pb-32">
-      <div className="container mx-auto px-4">
-        {/* Grid utama */}
+    <section id="contact" aria-labelledby="contact-heading" className="py-16 sm:py-20 lg:pb-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: "easeOut" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
         >
-          {/* KIRI: Info kontak */}
-          <div className="lg:col-span-4">
-            <div className="space-y-10 lg:pt-20">
-              {/* Email */}
-              <div className="w-full flex flex-col items-center text-center">
-                <FaEnvelope aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
-                <p className="font-semibold mb-1">E-mail</p>
-                <a href="mailto:vioyusupiskandar@gmail.com" className="max-w-full break-all rounded text-gray-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800">
-                  vioyusupiskandar@gmail.com
-                </a>
-              </div>
-
-              {/* Address */}
-              <div className="w-full flex flex-col items-center text-center">
-                <FaMapMarkerAlt aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
-                <p className="font-semibold mb-1">Location</p>
-                <p className="text-gray-700 leading-relaxed">
-                  Karawang, Jawa Barat, Indonesia
-                </p>
-              </div>
-
-              {/* Phone */}
-              <div className="w-full flex flex-col items-center text-center">
-                <FaPhoneAlt aria-hidden="true" className="mb-3 text-3xl text-sky-800" />
-                <p className="font-semibold mb-1">Phone</p>
-                <a href="tel:+6289658830223" className="rounded text-gray-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800">
-                  0896-5883-0223
-                </a>
-              </div>
-            </div>
+          <div className="mb-8 text-center sm:mb-10">
+            <h2 id="contact-heading" className="text-2xl font-bold tracking-tight text-slate-900 lg:text-3xl">
+              Contact Me
+            </h2>
+            <span aria-hidden="true" className="mx-auto mt-3 block h-[3px] w-10 rounded-full bg-sky-600" />
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              Silakan hubungi saya melalui kontak atau formulir di bawah ini.
+            </p>
           </div>
 
-          {/* KANAN: Form */}
-          <div className="lg:col-span-8">
-            <div className="w-full bg-slate-100 rounded-xl p-6 lg:p-10">
-              <h2 className="font-semibold text-lg text-black uppercase text-center">
-                Contact Me
-              </h2>
-              <p className="font-medium text-base text-gray-600 mt-2 mb-10 text-center">
-                Kirim pesan via E-mail
-              </p>
+          <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
+            <div className="relative isolate min-w-0 overflow-hidden rounded-2xl bg-sky-900 p-6 text-white sm:p-8">
+              <h3 className="text-lg font-bold sm:text-xl">Contact Information</h3>
+              <div className="mt-7 space-y-6 sm:mt-8 sm:space-y-7">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10">
+                    <FaEnvelope className="text-lg" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-1 text-sm text-sky-200">Email</p>
+                    <a href="mailto:vioyusupiskandar@gmail.com" className="inline-block max-w-full rounded text-sm leading-relaxed [overflow-wrap:anywhere] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base">
+                      vioyusupiskandar@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <div className="flex min-w-0 items-start gap-3">
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10">
+                    <FaPhoneAlt className="text-lg" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-1 text-sm text-sky-200">Phone</p>
+                    <a href="tel:+6289658830223" className="inline-block rounded text-sm leading-relaxed hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base">
+                      0896-5883-0223
+                    </a>
+                  </div>
+                </div>
+                <div className="flex min-w-0 items-start gap-3">
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10">
+                    <FaMapMarkerAlt className="text-lg" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-1 text-sm text-sky-200">Location</p>
+                    <p className="text-sm leading-relaxed sm:text-base">Karawang, Jawa Barat, Indonesia</p>
+                  </div>
+                </div>
+              </div>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 180 120" className="pointer-events-none absolute bottom-0 right-0 -z-10 hidden w-44 text-white/10 lg:block" fill="none" stroke="currentColor" strokeWidth="1.25">
+                <circle cx="180" cy="120" r="112" />
+                <circle cx="180" cy="120" r="86" />
+                <circle cx="180" cy="120" r="60" />
+              </svg>
+            </div>
 
+            <div className="min-w-0">
               <form
                 action="https://formspree.io/f/xwkgjaoz"
                 method="POST"
                 onSubmit={handleSubmit}
                 aria-busy={isSubmitting}
-                className="mx-auto"
+                aria-labelledby="contact-heading"
+                className="space-y-5"
               >
-                <div className="w-full mb-6">
-                  <label
-                    htmlFor="name"
-                    className="block text-base font-bold text-gray-800 mb-2"
-                  >
+                <div>
+                  <label htmlFor="name" className="mb-2 block text-sm font-semibold text-slate-700">
                     Nama
                   </label>
                   <input
                     type="text"
                     id="name"
                     name="name"
+                    placeholder="Nama lengkap"
                     autoComplete="name"
                     maxLength={100}
                     disabled={isSubmitting}
                     onInput={clearValidity}
-                    className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-sky-800 disabled:opacity-70"
+                    className="min-h-[44px] w-full rounded-lg border border-slate-400 bg-slate-50 px-4 py-3 text-base text-slate-800 placeholder:text-slate-500 focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700 disabled:opacity-70"
                     required
                   />
                 </div>
 
-                <div className="w-full mb-6">
-                  <label
-                    htmlFor="email"
-                    className="block text-base font-bold text-gray-800 mb-2"
-                  >
+                <div>
+                  <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700">
                     Email
                   </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
+                    placeholder="Alamat email"
                     autoComplete="email"
                     maxLength={254}
                     disabled={isSubmitting}
                     onInput={clearValidity}
-                    className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-sky-800 disabled:opacity-70"
+                    className="min-h-[44px] w-full rounded-lg border border-slate-400 bg-slate-50 px-4 py-3 text-base text-slate-800 placeholder:text-slate-500 focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700 disabled:opacity-70"
                     required
                   />
                 </div>
 
-                <div className="w-full mb-8">
-                  <label
-                    htmlFor="message"
-                    className="block text-base font-bold text-gray-800 mb-2"
-                  >
+                <div>
+                  <label htmlFor="message" className="mb-2 block text-sm font-semibold text-slate-700">
                     Pesan
                   </label>
                   <textarea
                     id="message"
                     name="message"
+                    placeholder="Tulis pesan Anda..."
                     maxLength={3000}
                     disabled={isSubmitting}
                     onInput={clearValidity}
-                    className="w-full bg-slate-50 text-gray-800 p-3 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-sky-800 h-32 disabled:opacity-70"
+                    className="block min-h-[120px] w-full resize-y rounded-lg border border-slate-400 bg-slate-50 px-4 py-3 text-base text-slate-800 placeholder:text-slate-500 focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700 disabled:opacity-70"
                     required
                   />
                 </div>
@@ -189,21 +191,18 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-base font-semibold text-white bg-sky-800
-                             px-8 rounded-full w-full hover:opacity-80
-                             hover:shadow-lg transition duration-300 min-h-[44px]
-                             focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800
-                             disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-sky-800 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
                 >
-                  {isSubmitting ? "Mengirim..." : "Kirim"}
+                  {isSubmitting ? "Mengirim..." : "Kirim Pesan"}
+                  {!isSubmitting && <FaPaperPlane aria-hidden="true" className="text-sm" />}
                 </button>
               </form>
               <p
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
-                className={`${status.message ? "mt-4" : ""} text-sm ${
-                  status.type === "success" ? "text-green-800" : status.type === "error" ? "text-red-800" : "text-gray-700"
+                className={`${status.message ? "mt-4" : ""} text-sm leading-relaxed ${
+                  status.type === "success" ? "text-green-800" : status.type === "error" ? "text-red-800" : "text-slate-700"
                 }`}
               >
                 {status.message}
