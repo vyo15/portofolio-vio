@@ -1,44 +1,40 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 
-export default function PortfolioCard({ title, desc, image, link }) {
-  const shouldReduceMotion = useReducedMotion();
-
+export default function PortfolioCard({
+  title, category, desc, image, imageAlt, imageWidth, imageHeight, link, linkLabel,
+}) {
   return (
-    <motion.div
-      whileHover={shouldReduceMotion ? {} : { y: -6, scale: 1.02 }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="bg-white rounded-xl overflow-hidden
-                 shadow-md hover:shadow-xl transition"
-    >
-      {/* IMAGE */}
-      <div className="overflow-hidden">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100 p-2 sm:p-2.5">
         <img
           src={image}
-          alt={title}
-          className="w-full h-48 object-cover"
+          alt={imageAlt}
+          width={imageWidth}
+          height={imageHeight}
           loading="lazy"
+          decoding="async"
+          className="block h-full w-full object-contain"
         />
       </div>
 
-      {/* CONTENT */}
-      <div className="p-5">
-        <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
-
-        <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
+      <div className="flex min-w-0 flex-1 flex-col p-[18px] sm:p-5">
+        <p className="mb-2 text-xs font-bold text-sky-700">{category}</p>
+        <h3 className="text-lg font-bold leading-snug text-slate-900">{title}</h3>
+        <p className="mb-4 mt-2.5 text-sm leading-relaxed text-slate-600">{desc}</p>
 
         {link && (
           <a
             href={link}
             target="_blank"
-            rel="noreferrer"
-            className="inline-block mt-4 text-sm font-semibold
-                       text-blue-950 hover:underline"
+            rel="noopener noreferrer"
+            className="mt-auto inline-flex min-h-[44px] w-fit max-w-full items-center gap-2 self-start rounded text-sm font-bold text-sky-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700"
           >
-            Lihat Detail →
+            {linkLabel}
+            <FiArrowUpRight aria-hidden="true" className="shrink-0" />
+            <span className="sr-only">: {title} (tab baru)</span>
           </a>
         )}
       </div>
-    </motion.div>
+    </article>
   );
 }
