@@ -1,16 +1,50 @@
-# React + Vite
+# Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website portofolio pribadi saya untuk memperkenalkan latar belakang pendidikan, pengalaman IT Support & Infrastructure, keterampilan teknis, sertifikasi, dan project yang pernah saya kerjakan.
 
-Currently, two official plugins are available:
+**Live website:** [vyo15.github.io/portofolio-vio](https://vyo15.github.io/portofolio-vio/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Fitur
 
-## React Compiler
+- Tampilan responsif untuk desktop dan perangkat mobile.
+- Profil, pendidikan, kompetensi teknis, dan akses CV.
+- Daftar sertifikat dengan filter kategori, tautan credential, dan profil Credly.
+- Daftar skills, tools, dan project.
+- Form kontak melalui Formspree.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Teknologi
 
-## Expanding the ESLint configuration
+React, Vite, Tailwind CSS, Framer Motion, React Icons, dan Swiper. Website dihosting melalui GitHub Pages.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Menjalankan project
+
+Gunakan Node.js yang kompatibel dengan Vite (20.19+ pada seri 20, atau 22.12+), serta npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Buka alamat lokal yang ditampilkan di terminal.
+
+## Build dan deployment
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+Untuk mempublikasikan hasil build terbaru ke GitHub Pages, jalankan perintah berikut setelah build berhasil dan preview diperiksa:
+
+```bash
+npm run deploy
+```
+
+## Struktur singkat
+
+- `src/components/` — section dan komponen tampilan.
+- `src/data/` — data pendidikan, sertifikat, dan kompetensi.
+- `src/assets/` — gambar dan aset visual.
+- `public/` — aset statis.
+

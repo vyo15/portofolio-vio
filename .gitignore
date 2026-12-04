@@ -2,3 +2,6 @@ node_modules
 dist
 .env
 kalo lupa cara git push.txt
+
+# Local development notes
+/.internal/
