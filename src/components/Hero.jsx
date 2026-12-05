@@ -8,7 +8,7 @@ import {
   FiInstagram,
   FiMessageCircle,
 } from "react-icons/fi";
-import vioImg from "../assets/vio.png";
+import vioImg from "../assets/vio.webp";
 
 export default function Hero() {
   const fullName = "Vio Yusup Iskandar";
@@ -89,6 +89,9 @@ export default function Hero() {
                 <img
                   src={vioImg}
                   alt="Vio Yusup Iskandar"
+                  width={1254}
+                  height={1254}
+                  fetchPriority="high"
                   className="w-full h-auto object-contain select-none"
                   draggable={false}
                 />
@@ -137,9 +140,9 @@ export default function Hero() {
               </p>
 
               <p className="mt-3 text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-                Profesional IT dengan pengalaman dalam technical support,
-                troubleshooting, pengelolaan jaringan, dan pemeliharaan
-                infrastruktur IT, serta pengembangan aplikasi berbasis web.
+                Memiliki pengalaman di bidang IT Support, troubleshooting,
+                pengelolaan jaringan, pemeliharaan infrastruktur IT, serta
+                pengembangan aplikasi berbasis web.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">

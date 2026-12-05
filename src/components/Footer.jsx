@@ -46,10 +46,36 @@ export default function Footer() {
   return (
     <footer
       className="
-        bg-[linear-gradient(to_bottom,#0369a1_0%,#0c4a6e_40%,#020617_100%)]
-        py-12
+        relative isolate overflow-hidden
+        bg-[linear-gradient(to_bottom,#075985_0%,#0c4a6e_40%,#020617_100%)]
+        pt-14 pb-9
       "
     >
+      {/* Decorative layers are non-interactive and hidden from assistive technology. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.13),transparent_65%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/80 to-transparent" />
+        <svg
+          className="absolute bottom-0 left-0 h-32 w-32 text-sky-300/[0.09] sm:h-40 sm:w-40"
+          viewBox="0 0 160 160"
+          fill="none"
+          stroke="currentColor"
+        >
+          {[65, 88, 111, 134].map((radius) => (
+            <circle key={radius} cx="0" cy="160" r={radius} />
+          ))}
+        </svg>
+        <svg
+          className="absolute bottom-0 right-0 h-32 w-32 text-sky-300/[0.09] sm:h-40 sm:w-40"
+          viewBox="0 0 160 160"
+          fill="none"
+          stroke="currentColor"
+        >
+          {[65, 88, 111, 134].map((radius) => (
+            <circle key={radius} cx="160" cy="160" r={radius} />
+          ))}
+        </svg>
+      </div>
       <div className="container mx-auto px-4">
         {/* ICONS */}
         <motion.div
@@ -59,7 +85,7 @@ export default function Footer() {
           variants={{
             show: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.08 } },
           }}
-          className="flex flex-wrap justify-center gap-2 sm:gap-4"
+          className="flex flex-wrap justify-center gap-1 sm:gap-3"
         >
           {icons.map((item) => (
             <motion.a
@@ -76,25 +102,15 @@ export default function Footer() {
               className="
                 group relative inline-flex h-11 w-11 items-center justify-center rounded-full
                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
-                text-white/90
-                hover:text-white
-                transition motion-reduce:transition-none
+                border border-white/15 bg-white/[0.055] text-white/90
+                hover:border-sky-300/50 hover:bg-white/15 hover:text-white
+                hover:shadow-[0_0_16px_rgba(56,189,248,0.18)]
+                focus-visible:border-sky-300/50 focus-visible:bg-white/15
+                transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none
               "
             >
-              {/* hover background */}
-              <span
-                aria-hidden="true"
-                className="
-                  absolute inset-0
-                  rounded-full
-                  bg-white/0
-                  group-hover:bg-white/15 group-focus-visible:bg-white/15
-                  transition motion-reduce:transition-none
-                "
-              />
-
               {/* ICON */}
-              <item.icon aria-hidden="true" className="relative w-6 h-6 sm:w-7 sm:h-7" />
+              <item.icon aria-hidden="true" className="relative h-5 w-5" />
 
               {/* tooltip */}
               <span
@@ -117,9 +133,10 @@ export default function Footer() {
         </motion.div>
 
         {/* COPYRIGHT */}
-        <div className="mt-8 text-center text-white/90">
-          <p className="font-semibold">© {new Date().getFullYear()} — Vio Yusup Iskandar</p>
-          <p className="text-sm opacity-80">Dibuat dengan ❤</p>
+        <div className="mx-auto mt-6 max-w-2xl border-t border-white/15 pt-6 text-center">
+          <p className="text-sm font-normal tracking-wide text-slate-300">
+            © {new Date().getFullYear()} — Vio Yusup Iskandar
+          </p>
         </div>
       </div>
     </footer>

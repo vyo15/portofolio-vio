@@ -1,6 +1,6 @@
-import imsImg from "../assets/IMS.jpeg";
-import ecommerceImg from "../assets/E-Commerce.png";
-import deteksiImg from "../assets/Proses deteksi.png";
+import imsImg from "../assets/IMS.webp";
+import ecommerceImg from "../assets/E-Commerce.webp";
+import deteksiImg from "../assets/Proses deteksi.webp";
 
 export const projects = [
   {
@@ -10,8 +10,8 @@ export const projects = [
     desc: "Aplikasi untuk mengelola inventaris, stok, produk, pesanan, dan keuangan.",
     image: imsImg,
     imageAlt: "Tampilan aplikasi Inventory Management System",
-    imageWidth: 1877,
-    imageHeight: 1094,
+    imageWidth: 1250,
+    imageHeight: 729,
     link: "https://vyo15.github.io/Inventory-App",
     linkLabel: "Lihat aplikasi",
   },
@@ -22,8 +22,8 @@ export const projects = [
     desc: "Website toko online dengan katalog produk, keranjang belanja, autentikasi Google, dan panel admin.",
     image: ecommerceImg,
     imageAlt: "Tampilan halaman profil admin Website E-Commerce",
-    imageWidth: 5000,
-    imageHeight: 3912,
+    imageWidth: 1250,
+    imageHeight: 978,
     link: "https://ziyo-craft.vercel.app/",
     linkLabel: "Lihat website",
   },
@@ -34,8 +34,8 @@ export const projects = [
     desc: "Sistem deteksi objek secara real-time untuk mengenali objek melalui kamera.",
     image: deteksiImg,
     imageAlt: "Dokumentasi empat foto pengujian sistem deteksi objek",
-    imageWidth: 5000,
-    imageHeight: 3912,
+    imageWidth: 1250,
+    imageHeight: 978,
     link: "https://drive.google.com/file/d/11k8_4vKWj0fnG107EW2NeVfgmmI71c1P/view",
     linkLabel: "Lihat dokumentasi",
   },
