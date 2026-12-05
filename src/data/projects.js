@@ -1,6 +1,7 @@
 import imsImg from "../assets/IMS.webp";
 import ecommerceImg from "../assets/E-Commerce.webp";
 import deteksiImg from "../assets/Proses deteksi.webp";
+import saldoImg from "../assets/saldo-bersama-cover.webp";
 
 export const projects = [
   {
@@ -38,5 +39,17 @@ export const projects = [
     imageHeight: 978,
     link: "https://drive.google.com/file/d/11k8_4vKWj0fnG107EW2NeVfgmmI71c1P/view",
     linkLabel: "Lihat dokumentasi",
+  },
+  {
+    id: "saldo-bersama",
+    title: "Saldo Bersama",
+    category: "Financial Management Application",
+    desc: "Aplikasi pengelolaan keuangan dengan pencatatan transaksi, saldo rekening, alokasi dana, dan integrasi layanan Google.",
+    image: saldoImg,
+    imageAlt: "Cover Saldo Bersama dengan lima tampilan aplikasi pada mockup ponsel",
+    imageWidth: 1250,
+    imageHeight: 729,
+    link: "https://saldo-bersama.vercel.app/login",
+    linkLabel: "Lihat aplikasi",
   },
 ];
